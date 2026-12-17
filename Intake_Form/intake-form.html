@@ -12,8 +12,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f5f0f6 0%, #e8dff0 100%);
+            font-family: Inter, system-ui, 'Segoe UI', sans-serif;
+            background: #F6F3EE;
             padding: 20px;
             line-height: 1.6;
         }
@@ -28,7 +28,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #7d5572 0%, #634456 100%);
+            background: linear-gradient(135deg, #5E6E5B 0%, #4B5949 100%);
             color: white;
             padding: 40px 30px;
             text-align: center;
@@ -68,7 +68,7 @@
         }
 
         .section-title {
-            color: #7d5572;
+            color: #5E6E5B;
             font-size: 22px;
             margin-bottom: 20px;
             font-weight: 600;
@@ -114,8 +114,8 @@
         textarea:focus,
         select:focus {
             outline: none;
-            border-color: #7d5572;
-            box-shadow: 0 0 0 3px rgba(125, 85, 114, 0.1);
+            border-color: #5E6E5B;
+            box-shadow: 0 0 0 3px rgba(94, 110, 91, 0.1);
         }
 
         textarea {
@@ -141,7 +141,7 @@
             width: 20px;
             height: 20px;
             cursor: pointer;
-            accent-color: #7d5572;
+            accent-color: #5E6E5B;
         }
 
         .checkbox-item label {
@@ -151,15 +151,15 @@
         }
 
         .child-block {
-            background: #faf8fc;
+            background: #F6F3EE;
             padding: 25px;
             border-radius: 10px;
             margin-bottom: 25px;
-            border: 2px solid #e8dff0;
+            border: 2px solid #DDD6CB;
         }
 
         .child-block h3 {
-            color: #7d5572;
+            color: #5E6E5B;
             margin-bottom: 15px;
             font-size: 18px;
         }
@@ -206,7 +206,7 @@
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #7d5572 0%, #634456 100%);
+            background: linear-gradient(135deg, #5E6E5B 0%, #4B5949 100%);
             color: white;
             border: none;
             padding: 18px 50px;
@@ -215,12 +215,12 @@
             font-size: 18px;
             font-weight: 600;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(125, 85, 114, 0.3);
+            box-shadow: 0 4px 15px rgba(94, 110, 91, 0.3);
         }
 
         .submit-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(125, 85, 114, 0.4);
+            box-shadow: 0 6px 20px rgba(94, 110, 91, 0.4);
         }
 
         .submit-btn:disabled {
@@ -268,7 +268,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(125, 85, 114, 0.9);
+            background: rgba(94, 110, 91, 0.9);
             z-index: 9999;
             justify-content: center;
             align-items: center;
@@ -331,9 +331,9 @@
 
     <div class="container">
         <div class="header">
-            <img src="Faithful Way Homeschool Solutions Logo.png" alt="Faithful Way Homeschool Solutions" class="logo" id="logoImg">
+            <svg aria-hidden="true" width="56" height="56" viewBox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" style="display:block;margin:0 auto 12px"><circle cx="17" cy="17" r="15.5"/><path d="M17 26V12"/><path d="M17 17c-3-1-5-3.5-5.5-7 3.5.5 5.5 3 5.5 7Z"/><path d="M17 20c3-1 5-3.5 5.5-7-3.5.5-5.5 3-5.5 7Z"/></svg>
             <h1>Parent Support Intake Questionnaire</h1>
-            <p>Thank you for choosing Faithful Way Homeschool Solutions! Please complete this form so we can provide personalized guidance during your parent support session. All curriculum design work is based solely on your input - there is no direct contact with your child.</p>
+            <p>Thank you for choosing Faithful Way Homeschool Solutions! Please complete this form so we can provide personalized guidance during your parent support session. All guidance is based solely on your input - there is no direct contact with your child.</p>
         </div>
 
         <div class="form-content">
@@ -435,8 +435,8 @@
                                 <label for="service2">Help with compliance, record-keeping, and portfolio documentation</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service3" name="services[]" value="Custom curriculum design and recommendations">
-                                <label for="service3">Custom curriculum design and recommendations</label>
+                                <input type="checkbox" id="service3" name="services[]" value="Help comparing and choosing curriculum">
+                                <label for="service3">Help comparing and choosing curriculum</label>
                             </div>
                             <div class="checkbox-item">
                                 <input type="checkbox" id="service4" name="services[]" value="High school planning and transcript preparation">
@@ -942,9 +942,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Interests & Hobbies (for custom curriculum integration)</label>
+                    <label>Interests & Hobbies</label>
                     <textarea name="child_${childCount}_interests" placeholder="Interests, hobbies, and passions we can incorporate into learning..."></textarea>
-                    <div class="help-text">Only fill this out if you're seeking custom curriculum design</div>
+                    <div class="help-text">Helps me suggest curriculum your child is likely to enjoy (optional)</div>
                 </div>
 
                 ${childCount > 1 ? `<button type="button" class="remove-child-btn" onclick="removeChild(${childCount})">Remove This Child</button>` : ''}
@@ -1063,21 +1063,20 @@
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
-        .header { text-align: center; padding: 20px; background: linear-gradient(135deg, #7d5572 0%, #634456 100%); color: white; border-radius: 10px; margin-bottom: 30px; }
+        .header { text-align: center; padding: 20px; background: linear-gradient(135deg, #5E6E5B 0%, #4B5949 100%); color: white; border-radius: 10px; margin-bottom: 30px; }
         .logo { max-width: 150px; margin-bottom: 15px; }
-        .section { margin-bottom: 30px; padding: 20px; background: #faf8fc; border-radius: 8px; border-left: 4px solid #7d5572; }
-        .section-title { color: #7d5572; font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+        .section { margin-bottom: 30px; padding: 20px; background: #F6F3EE; border-radius: 8px; border-left: 4px solid #5E6E5B; }
+        .section-title { color: #5E6E5B; font-size: 20px; font-weight: bold; margin-bottom: 15px; }
         .field { margin-bottom: 15px; }
-        .label { font-weight: bold; color: #7d5572; display: block; margin-bottom: 5px; }
+        .label { font-weight: bold; color: #5E6E5B; display: block; margin-bottom: 5px; }
         .value { color: #333; padding-left: 10px; }
-        .child-block { background: white; padding: 15px; margin: 15px 0; border-radius: 8px; border: 2px solid #e8dff0; }
+        .child-block { background: white; padding: 15px; margin: 15px 0; border-radius: 8px; border: 2px solid #DDD6CB; }
         ul { margin: 5px 0; padding-left: 25px; }
         li { margin: 5px 0; }
     </style>
 </head>
 <body>
     <div class="header">
-        <img src="cid:logo" alt="Faithful Way Homeschool Solutions" class="logo">
         <h1>Parent Support Intake Questionnaire</h1>
         <p>Client Submission</p>
     </div>
@@ -1363,8 +1362,8 @@ Duration: ${data.homeschool_duration || 'N/A'}
             text += `\n`;
 
             html += `
-    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f5f0f6; border-radius: 8px;">
-        <p style="color: #7d5572; font-weight: bold;">Thank you for choosing Faithful Way Homeschool Solutions!</p>
+    <div style="text-align: center; margin-top: 40px; padding: 20px; background: #F6F3EE; border-radius: 8px;">
+        <p style="color: #5E6E5B; font-weight: bold;">Thank you for choosing Faithful Way Homeschool Solutions!</p>
         <p>We'll be in touch soon to schedule your parent support session.</p>
         <p style="font-size: 14px; color: #777;">faithfulwayhomeschoolsolutions@protonmail.com</p>
     </div>

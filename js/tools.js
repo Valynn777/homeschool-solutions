@@ -753,19 +753,19 @@ function generateSchedule(day, childName, schedule, includeCheckboxes, includeDu
     let scheduleHTML = `
         <div class="schedule-content" style="${pageBreakStyle} position: relative; margin-bottom: 3rem;">
             <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.03; pointer-events: none; z-index: 0;">
-                <img src="../images/logo.png" alt="Watermark" style="width: 500px; height: auto;">
+                <svg aria-hidden="true" width="500" height="500" viewBox="0 0 34 34" fill="none" stroke="#5E6E5B" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="17" r="15.5"/><path d="M17 26V12"/><path d="M17 17c-3-1-5-3.5-5.5-7 3.5.5 5.5 3 5.5 7Z"/><path d="M17 20c3-1 5-3.5 5.5-7-3.5.5-5.5 3-5.5 7Z"/></svg>
             </div>
 
             <div style="position: relative; z-index: 1;">
                 <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 3px solid #ff9f2f;">
-                    <h2 style="color: #4f46e5; font-size: 2rem; margin-bottom: 0.5rem;">${day} Schedule${childTitle}</h2>
+                    <h2 style="color: #5E6E5B; font-size: 2rem; margin-bottom: 0.5rem;">${day} Schedule${childTitle}</h2>
                     <p style="color: #6b7280; margin: 0; font-style: italic;">Your Daily Schedule</p>
                 </div>
 
                 <div class="schedule-table">
                     <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <thead>
-                            <tr style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: white;">
+                            <tr style="background: linear-gradient(135deg, #5E6E5B 0%, #5E6E5B 100%); color: white;">
     `;
 
     // Build header columns
@@ -795,14 +795,14 @@ function generateSchedule(day, childName, schedule, includeCheckboxes, includeDu
         if (includeCheckboxes) {
             scheduleHTML += `
                 <td style="padding: 1rem; border: 1px solid #e5e7eb; text-align: center;">
-                    <span class="checkbox-print" style="display: inline-block; width: 24px; height: 24px; border: 2px solid #4f46e5; border-radius: 4px; line-height: 20px; font-size: 1.2rem; color: transparent;">☐</span>
+                    <span class="checkbox-print" style="display: inline-block; width: 24px; height: 24px; border: 2px solid #5E6E5B; border-radius: 4px; line-height: 20px; font-size: 1.2rem; color: transparent;">☐</span>
                 </td>
             `;
         }
 
         // Time column
         scheduleHTML += `
-            <td style="padding: 1rem; border: 1px solid #e5e7eb; font-weight: 700; color: #4f46e5; font-size: 1rem;">
+            <td style="padding: 1rem; border: 1px solid #e5e7eb; font-weight: 700; color: #5E6E5B; font-size: 1rem;">
                 ${formattedTime}
             </td>
         `;
@@ -833,7 +833,7 @@ function generateSchedule(day, childName, schedule, includeCheckboxes, includeDu
                 </div>
 
                 <div class="schedule-notes" style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #fef3e2 0%, #fff7e8 100%); border-radius: 12px; border-left: 4px solid #ff9f2f; page-break-inside: avoid;">
-                    <h4 style="color: #4f46e5; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 700; page-break-after: avoid;">Notes for ${day}</h4>
+                    <h4 style="color: #5E6E5B; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 700; page-break-after: avoid;">Notes for ${day}</h4>
                     <div style="border: 2px dashed #cbd5e1; min-height: 100px; border-radius: 8px; padding: 1rem; background: white;">
                         <div style="height: 70px;"></div>
                     </div>
@@ -856,19 +856,19 @@ function generateCombinedWeeklySchedule(childName, schedule, includeCheckboxes, 
     let scheduleHTML = `
         <div class="schedule-content" style="position: relative; margin-bottom: 3rem;">
             <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.03; pointer-events: none; z-index: 0;">
-                <img src="../images/logo.png" alt="Watermark" style="width: 500px; height: auto;">
+                <svg aria-hidden="true" width="500" height="500" viewBox="0 0 34 34" fill="none" stroke="#5E6E5B" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="17" r="15.5"/><path d="M17 26V12"/><path d="M17 17c-3-1-5-3.5-5.5-7 3.5.5 5.5 3 5.5 7Z"/><path d="M17 20c3-1 5-3.5 5.5-7-3.5.5-5.5 3-5.5 7Z"/></svg>
             </div>
 
             <div style="position: relative; z-index: 1;">
                 <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 3px solid #ff9f2f;">
-                    <h2 style="color: #4f46e5; font-size: 2rem; margin-bottom: 0.5rem;">Weekly Schedule${childTitle}</h2>
+                    <h2 style="color: #5E6E5B; font-size: 2rem; margin-bottom: 0.5rem;">Weekly Schedule${childTitle}</h2>
                     <p style="color: #6b7280; margin: 0; font-style: italic;">Monday - Friday</p>
                 </div>
 
                 <div class="schedule-table">
                     <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                         <thead>
-                            <tr style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: white;">
+                            <tr style="background: linear-gradient(135deg, #5E6E5B 0%, #5E6E5B 100%); color: white;">
                                 <th style="padding: 1rem; text-align: left; border: 1px solid #e5e7eb; width: 120px; font-size: 0.95rem;">Time</th>
     `;
 
@@ -896,14 +896,14 @@ function generateCombinedWeeklySchedule(childName, schedule, includeCheckboxes, 
 
         // Time column
         scheduleHTML += `
-            <td style="padding: 1rem; border: 1px solid #e5e7eb; font-weight: 700; color: #4f46e5;">
+            <td style="padding: 1rem; border: 1px solid #e5e7eb; font-weight: 700; color: #5E6E5B;">
                 ${formattedTime}
             </td>
         `;
 
         // Activity columns for each day
         weekdays.forEach(() => {
-            const checkbox = includeCheckboxes ? '<span class="checkbox-print" style="display: inline-block; width: 18px; height: 18px; border: 2px solid #4f46e5; border-radius: 3px; margin-right: 8px; vertical-align: middle;"></span>' : '';
+            const checkbox = includeCheckboxes ? '<span class="checkbox-print" style="display: inline-block; width: 18px; height: 18px; border: 2px solid #5E6E5B; border-radius: 3px; margin-right: 8px; vertical-align: middle;"></span>' : '';
             scheduleHTML += `
                 <td style="padding: 1rem; border: 1px solid #e5e7eb; color: #111827; font-size: 0.9rem;">
                     ${checkbox}${item.activity}
@@ -930,7 +930,7 @@ function generateCombinedWeeklySchedule(childName, schedule, includeCheckboxes, 
                 </div>
 
                 <div class="schedule-notes" style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #fef3e2 0%, #fff7e8 100%); border-radius: 12px; border-left: 4px solid #ff9f2f; page-break-inside: avoid;">
-                    <h4 style="color: #4f46e5; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 700; page-break-after: avoid;">Weekly Notes</h4>
+                    <h4 style="color: #5E6E5B; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 700; page-break-after: avoid;">Weekly Notes</h4>
                     <div style="border: 2px dashed #cbd5e1; min-height: 100px; border-radius: 8px; padding: 1rem; background: white;">
                         <div style="height: 70px;"></div>
                     </div>

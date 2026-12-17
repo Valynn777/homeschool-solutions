@@ -14,14 +14,12 @@
     <meta property="og:url" content="https://fwhomeschoolsolutions.com/contact.html">
     <meta property="og:title" content="Contact Us | Faithful Way Homeschool Solutions">
     <meta property="og:description" content="Have questions about homeschool support or planning? Contact us today. We respond within 24-48 hours.">
-    <meta property="og:image" content="https://fwhomeschoolsolutions.com/images/logo.png">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:card" content="summary">
     <meta property="twitter:url" content="https://fwhomeschoolsolutions.com/contact.html">
     <meta property="twitter:title" content="Contact Us | Faithful Way Homeschool Solutions">
     <meta property="twitter:description" content="Have questions about homeschool support or planning? Contact us today. We respond within 24-48 hours.">
-    <meta property="twitter:image" content="https://fwhomeschoolsolutions.com/images/logo.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://fwhomeschoolsolutions.com/contact.html">
@@ -31,16 +29,18 @@
 <body>
     <header>
         <div class="container header-content">
-            <div class="logo">
-                <img src="images/logo.png" alt="Faithful Way Homeschool Solutions Logo">
-            </div>
-            <nav>
+            <a href="index.html" class="brand" aria-label="Faithful Way Homeschool, home">
+                <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#5E6E5B" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="17" r="15.5"/><path d="M17 26V12"/><path d="M17 17c-3-1-5-3.5-5.5-7 3.5.5 5.5 3 5.5 7Z"/><path d="M17 20c3-1 5-3.5 5.5-7-3.5.5-5.5 3-5.5 7Z"/></svg>
+                <span>Faithful Way <span class="brand-soft">Homeschool</span></span>
+            </a>
+            <nav aria-label="Main">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
-                    <li><a href="tools/tools.html">Tools</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="samples.html">Samples</a></li>
+                    <li><a href="tools/tools.html">Free Tools</a></li>
+                    <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+                    <li><a href="services.html#book" class="nav-cta">Book a session</a></li>
                 </ul>
             </nav>
         </div>
@@ -49,53 +49,50 @@
     <main>
         <section class="page-header">
             <div class="container">
-                <h1 class="glow">Get In Touch</h1>
-                <p class="subtitle">Have questions? We'd love to hear from you.</p>
+                <p class="eyebrow">Contact</p>
+                <h1>Let’s talk.</h1>
+                <p class="subtitle">A question about services, a homeschool worry, or just hello. I’d love to hear from you.</p>
             </div>
         </section>
 
-        <section class="contact-content">
-            <div class="container">
-                <div class="contact-wrapper">
-                    <div class="contact-info">
-                        <h2>Let's Connect</h2>
-                        <p>Whether you have questions about our services, need help with your homeschool journey, or just want to say hello, we're here for you.</p>
-
-                        <div class="info-item">
-                            <h4>Response Time</h4>
-                            <p>We typically respond within 24-48 hours during business days.</p>
-                        </div>
-
-                        <div class="info-item">
-                            <h4>Ready to Schedule?</h4>
-                            <p>If you're ready to book a support session, visit our <a href="services.html" class="text-link">Services page</a> to select a convenient time on our calendar.</p>
-                        </div>
-
+        <section class="section-tight">
+            <div class="container split">
+                <div class="split-side">
+                    <h2 style="font-size: 1.9rem;">Good to know</h2>
+                    <div class="info-item" style="border: none; padding: 0; margin-bottom: 24px;">
+                        <h3 style="font-family: var(--font-primary); font-size: 1.05rem; font-weight: 600; margin-bottom: 4px;">When I’ll reply</h3>
+                        <p class="muted">Usually within 1–2 business days.</p>
                     </div>
+                    <div class="info-item" style="border: none; padding: 0;">
+                        <h3 style="font-family: var(--font-primary); font-size: 1.05rem; font-weight: 600; margin-bottom: 4px;">Ready to book?</h3>
+                        <p class="muted">You can choose a time right away on the <a href="services.html#book">booking calendar</a>.</p>
+                    </div>
+                </div>
 
-                    <div class="contact-form-container">
+                <div class="split-main">
+                    <div class="booking-box">
                         <form id="contactForm" action="https://formspree.io/f/movgbpwv" method="POST" class="contact-form">
                             <div class="form-group">
-                                <label for="name">Your Name *</label>
-                                <input type="text" id="name" name="name" required placeholder="Enter your name">
+                                <label for="name">Your name *</label>
+                                <input type="text" id="name" name="name" required autocomplete="name">
                             </div>
 
                             <div class="form-group">
-                                <label for="email">Your Email *</label>
-                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                                <label for="email">Your email *</label>
+                                <input type="email" id="email" name="email" required autocomplete="email">
                             </div>
 
                             <div class="form-group">
                                 <label for="subject">Subject</label>
-                                <input type="text" id="subject" name="subject" placeholder="What's this about?">
+                                <input type="text" id="subject" name="subject">
                             </div>
 
                             <div class="form-group">
-                                <label for="message">Your Message *</label>
-                                <textarea id="message" name="message" required rows="6" placeholder="Tell us what's on your mind..."></textarea>
+                                <label for="message">Your message *</label>
+                                <textarea id="message" name="message" required rows="6"></textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <button type="submit" class="btn btn-primary">Send message</button>
                         </form>
 
                         <div id="formStatus" class="form-status" style="display: none;"></div>
@@ -107,7 +104,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 Faithful Way Homeschool Solutions. All rights reserved.</p>
+            <p>&copy; 2026 Faithful Way Homeschool Solutions</p>
             <div class="footer-links">
                 <a href="about.html">About</a>
                 <a href="services.html">Services</a>

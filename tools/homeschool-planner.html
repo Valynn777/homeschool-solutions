@@ -875,8 +875,7 @@
                 },
                 defaultFullYearCredits: 1.0,
                 defaultHalfYearCredits: 0.5,
-                defaultQuarterCredits: 0.25,
-                useMessianicTerms: true
+                defaultQuarterCredits: 0.25
             },
             currentView: 'dashboard'
         };
@@ -2187,13 +2186,6 @@
                         <p>${credit.standards}</p>
                     </div>
 
-                    ${credit.messianicNotes ? `
-                        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-bottom: 1rem;">
-                            <h4 style="margin-bottom: 0.5rem; color: white;">✡️ Messianic/Torah-Observant Perspective</h4>
-                            <p style="margin: 0;">${credit.messianicNotes}</p>
-                        </div>
-                    ` : ''}
-
                     ${credit.notes ? `
                         <div class="card" style="background: var(--bg);">
                             <h4 style="margin-bottom: 0.5rem;">📝 Notes</h4>
@@ -3462,18 +3454,11 @@
 
                     <div class="form-group">
                         <label class="form-label">Learning Approach</label>
-                        <select class="form-select" name="approach" onchange="toggleBibleCredits(this.value)">
+                        <select class="form-select" name="approach">
                             <option value="real-life">Real-Life Activities</option>
                             <option value="bible">Bible as Primary Textbook</option>
                             <option value="both">Both Real-Life & Bible Study</option>
                         </select>
-                    </div>
-
-                    <div class="form-group" id="messianic-option" style="display: none;">
-                        <div class="checkbox-group">
-                            <input type="checkbox" name="messianicPerspective" id="messianicPerspective2">
-                            <label for="messianicPerspective2">Use Messianic/Torah-observant perspective (Yehovah, Y'eshua)</label>
-                        </div>
                     </div>
 
                     <div class="form-group">
@@ -3489,11 +3474,6 @@
             `;
         }
 
-        function toggleBibleCredits(approach) {
-            const messianicOption = document.getElementById('messianic-option');
-            messianicOption.style.display = (approach === 'bible' || approach === 'both') ? 'block' : 'none';
-        }
-
         function generateAltCredit(event) {
             event.preventDefault();
             const form = event.target;
@@ -3501,9 +3481,8 @@
             const subject = formData.get('subject');
             const approach = formData.get('approach');
             const interest = formData.get('interest');
-            const messianicPerspective = formData.get('messianicPerspective') === 'on';
 
-            const ideas = generateSubjectCreditIdeas(subject, approach, interest, messianicPerspective);
+            const ideas = generateSubjectCreditIdeas(subject, approach, interest);
             
             const container = document.getElementById('generated-ideas');
             container.innerHTML = `
@@ -3554,13 +3533,6 @@
                             <p style="margin: 0.5rem 0 0 0; color: var(--text-light);">${idea.standards}</p>
                         </div>
                         
-                        ${idea.messianicNotes ? `
-                            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;">
-                                <strong style="color: white;">✡️ Messianic/Torah-Observant Approach:</strong>
-                                <p style="margin: 0.5rem 0 0 0;">${idea.messianicNotes}</p>
-                            </div>
-                        ` : ''}
-                        
                         <button class="btn btn-secondary" onclick='addToAltCredits(${JSON.stringify(idea).replace(/'/g, "&#39;")})'>
                             + Assign to Student & Track
                         </button>
@@ -3583,11 +3555,10 @@
             return names[subject] || subject;
         }
 
-        function generateSubjectCreditIdeas(subject, approach, interest, messianic) {
+        function generateSubjectCreditIdeas(subject, approach, interest) {
             const ideas = [];
-            const useMessianicTerms = AppState.settings.useMessianicTerms || messianic;
-            const godName = useMessianicTerms ? 'Yehovah' : 'God';
-            const messiahName = useMessianicTerms ? "Y'eshua" : 'Jesus';
+            const godName = 'God';
+            const messiahName = 'Jesus';
 
             // Generate real-life activities
             if (approach === 'real-life' || approach === 'both') {
@@ -3596,7 +3567,7 @@
 
             // Generate Bible-based learning
             if (approach === 'bible' || approach === 'both') {
-                ideas.push(...generateBibleSubjectCredit(subject, useMessianicTerms, godName, messiahName));
+                ideas.push(...generateBibleSubjectCredit(subject, godName, messiahName));
             }
 
             return ideas;
@@ -3808,7 +3779,7 @@
             return activities;
         }
 
-        function generateBibleSubjectCredit(subject, useMessianic, godName, messiahName) {
+        function generateBibleSubjectCredit(subject, godName, messiahName) {
             const activities = [];
 
             switch(subject) {
@@ -3823,7 +3794,6 @@
                         evidence: ['Mathematical analysis of biblical passages', 'Scale diagrams of Tabernacle/Temple', 'Number symbolism research', 'Problem sets based on parables', 'Reflection essay'],
                         rubric: ['Mathematical accuracy (35%)', 'Biblical integration (25%)', 'Analysis depth (20%)', 'Documentation (20%)'],
                         standards: 'Aligns with geometry, measurement, ratios, number theory, and applied mathematics standards.',
-                        messianicNotes: useMessianic ? `Study from a Messianic perspective includes understanding Hebrew measures (cubit, omer, ephah), the mathematical precision in ${godName}'s instructions for the Tabernacle, patterns in appointed times (mo'edim), and prophetic numbers. Recognize ${messiahName} as the fulfillment of mathematical prophecies.` : `Explore how mathematical concepts reveal God's precision and order in creation and His instructions.`
                     });
                     break;
 
@@ -3838,7 +3808,6 @@
                         evidence: ['Literary analysis essays (5+)', 'Creative writing based on biblical themes', 'Translation comparison study', 'Vocabulary journal', 'Comprehensive portfolio'],
                         rubric: ['Literary analysis (30%)', 'Writing quality (30%)', 'Grammar & mechanics (20%)', 'Depth of study (20%)'],
                         standards: 'Aligns with literary analysis, composition, grammar, vocabulary, creative writing, and communication standards.',
-                        messianicNotes: useMessianic ? `Study includes analyzing Hebrew literary devices, understanding Torah narrative structure, examining prophetic poetry, and writing reflections on ${messiahName}'s parables from a Jewish context. ${godName}'s Word is studied as perfect literature while maintaining theological depth.` : `Study the Bible as literature while growing in faith and understanding.`
                     });
 
                     activities.push({
@@ -3851,7 +3820,6 @@
                         evidence: ['Rhetorical analysis essays', 'Persuasive speeches', 'Comparative rhetoric study', 'Original persuasive essays', 'Presentation recordings'],
                         rubric: ['Rhetorical analysis (30%)', 'Writing quality (30%)', 'Speaking skills (20%)', 'Critical thinking (20%)'],
                         standards: 'Aligns with persuasive writing, rhetoric, public speaking, and communication standards.',
-                        messianicNotes: useMessianic ? `Analyze how prophets communicated ${godName}'s message, study ${messiahName}'s rabbinical teaching methods, and examine Paul's persuasive letters to congregations. Learn Torah-based communication and persuasion.` : null
                     });
                     break;
 
@@ -3866,7 +3834,6 @@
                         evidence: ['Comprehensive timeline', 'Civilization research papers', 'Archaeological study documentation', 'Historical maps', 'Final comprehensive essay'],
                         rubric: ['Historical accuracy (30%)', 'Research depth (25%)', 'Analysis quality (25%)', 'Documentation (20%)'],
                         standards: 'Aligns with ancient history, historical research, chronological thinking, geography, and cultural literacy standards.',
-                        messianicNotes: useMessianic ? `Study includes Israel's history in context of ancient world, understanding ${godName}'s covenant through history, examining Jewish perspective on historical events, and seeing ${messiahName} in historical fulfillment of prophecy. Emphasize accuracy of Scripture as historical document.` : `Study world history through the biblical narrative and understand God's work throughout human history.`
                     });
                     break;
 
@@ -3881,25 +3848,10 @@
                         evidence: ['Creation study journal', 'Species observation logs', 'Scientific drawings', 'Research papers on biblical creation accounts', 'Comparative analysis'],
                         rubric: ['Scientific observation (30%)', 'Biblical integration (25%)', 'Research quality (25%)', 'Documentation (20%)'],
                         standards: 'Aligns with life science, earth science, astronomy, scientific observation, and classification standards.',
-                        messianicNotes: useMessianic ? `Study ${godName}'s creation as revealed in Genesis, understanding Hebrew creation terminology, observing Sabbath patterns in nature, and recognizing ${messiahName} as active in creation (John 1). Integrate Torah principles with natural observation.` : `Study God's creation scientifically while maintaining wonder at His design.`
                     });
                     break;
 
                 case 'foreign-language':
-                    if (useMessianic) {
-                        activities.push({
-                            title: `Biblical Hebrew Language Study`,
-                            creditType: 'Bible-Based Language',
-                            description: `Learn Biblical Hebrew alphabet, basic grammar, common vocabulary, and read simple passages. Study Hebrew names, understand word meanings, and gain insight into original Scripture text.`,
-                            hours: 90,
-                            credits: 1.0,
-                            subjectJustification: 'Develops foreign language skills including alphabet, vocabulary, grammar, reading, translation, and cultural understanding—complete foreign language credit.',
-                            evidence: ['Hebrew alphabet mastery', 'Vocabulary lists and flashcards', 'Translation exercises', 'Reading recordings', 'Personal study journal'],
-                            rubric: ['Language proficiency (40%)', 'Scripture application (25%)', 'Written work (20%)', 'Oral reading (15%)'],
-                            standards: 'Aligns with foreign language standards including reading, writing, speaking, listening, and cultural understanding.',
-                            messianicNotes: `Learn the language of Scripture to understand ${godName}'s Word in original text. Study includes Hebrew alphabet, names of ${godName} and ${messiahName}, Torah vocabulary, and basic reading of biblical passages. Gain deeper understanding of Jewish context of faith.`
-                        });
-                    } else {
                         activities.push({
                             title: `Biblical Greek Language Study`,
                             creditType: 'Bible-Based Language',
@@ -3911,7 +3863,6 @@
                             rubric: ['Language proficiency (40%)', 'Scripture application (25%)', 'Written work (20%)', 'Oral reading (15%)'],
                             standards: 'Aligns with foreign language standards including reading, writing, and cultural understanding.'
                         });
-                    }
                     break;
             }
 
@@ -3970,7 +3921,6 @@
                 evidence: idea.evidence,
                 rubric: idea.rubric,
                 standards: idea.standards,
-                messianicNotes: idea.messianicNotes || null,
                 status: 'planned',
                 hoursCompleted: 0,
                 notes: formData.get('notes') || '',
@@ -4490,11 +4440,6 @@
                         <h3>Standards Alignment</h3>
                         <p>${credit.standards}</p>
 
-                        ${credit.messianicNotes ? `
-                            <h3>Messianic/Torah-Observant Perspective</h3>
-                            <p>${credit.messianicNotes}</p>
-                        ` : ''}
-
                         ${credit.notes ? `
                             <h3>Notes</h3>
                             <p>${credit.notes}</p>
@@ -4611,14 +4556,6 @@
                         </div>
                     </div>
 
-                    <h3 style="margin-top: 2rem;">Scripture Study Settings</h3>
-                    <div class="form-group">
-                        <div class="checkbox-group">
-                            <input type="checkbox" name="useMessianicTerms" id="useMessianicTerms" ${AppState.settings.useMessianicTerms ? 'checked' : ''}>
-                            <label for="useMessianicTerms">Use Messianic terms (Yehovah, Y'eshua) in generated content</label>
-                        </div>
-                    </div>
-
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Save Settings</button>
                     </div>
@@ -4638,7 +4575,6 @@
             AppState.settings.defaultFullYearCredits = parseFloat(formData.get('defaultFullYearCredits'));
             AppState.settings.defaultHalfYearCredits = parseFloat(formData.get('defaultHalfYearCredits'));
             AppState.settings.defaultQuarterCredits = parseFloat(formData.get('defaultQuarterCredits'));
-            AppState.settings.useMessianicTerms = formData.get('useMessianicTerms') === 'on';
 
             saveState();
             alert('Settings saved successfully!');
